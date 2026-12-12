@@ -380,7 +380,7 @@ def generate(name, titel, intro=INTRO, aufklappbar=True, loesungsnotebook=False,
     """Schreibt <name>.ipynb nach ../<ordner>/ (Standard ../content/).
     aufklappbar: Lösungen aufklappbar unter jede Aufgabe schreiben.
     loesungsnotebook: zusätzlich ein getrenntes <name>_loesungen.ipynb schreiben (wird normalerweise nicht gebraucht).
-    sprache: Schlüssel aus SPRACHEN ('python' oder 'sqlite').
+    sprache: Schlüssel aus SPRACHEN ('python', 'sqlite' oder 'minizinc').
     ausfuehren: Funktion code -> (ausgabe, fehler, bilder) zum Prüfen der Zellen (Standard: Python mit run_mit_bildern).
     ordner: 'content' kommt auf die JupyterLite-Seite; 'extern' ist für Notebooks mit Paketen, die es im Browser nicht gibt
     (z. B. PyTorch, geöffnet in Google Colab).
