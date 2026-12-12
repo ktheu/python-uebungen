@@ -64,7 +64,7 @@ for pfad, kernel, zellen in [('projekt/content/uebung_a.ipynb', 'python3', 3),
     schreibe(pfad, json.dumps(notebook(kernel, zellen), indent=1))
 
 schreibe('projekt/content/noten.csv', 'name;note\nAli;2\nBea;1\n')
-schreibe('projekt/requirements.txt', 'jupyterlite-core==0.8.6\njupyterlite-pyodide-kernel==0.8.6\njupyter-server\njupyterlite-xeus==5.1.0\n')
+schreibe('projekt/requirements.txt', 'jupyterlite-core==0.8.6\njupyterlite-pyodide-kernel==0.8.6\njupyter-server\n')
 schreibe('projekt/README.md', '# Informatik-Übungen\n\n| Thema | Notebook |\n|---|---|\n| Uebung a | [uebung_a.ipynb](https://musterschule.github.io/informatik-uebungen/notebooks/index.html?path=uebung_a.ipynb) |\n')
 schreibe('projekt/.github/workflows/deploy.yml', '''name: JupyterLite veröffentlichen
 
@@ -358,7 +358,7 @@ with open('projekt/requirements.txt', encoding='utf-8') as f:
             pakete[zeile] = None
 print(pakete)""")
 t('''Das Dictionary `pakete` ist vorgegeben. Gib für jedes Paket **ohne** festgelegte Version (Wert `None`) die Zeile `Version fehlt: <name>` aus. Gib danach `Alles festgelegt` aus, wenn es keine solche Zeile gab.''',
-  given="pakete = {'jupyterlite-core': '0.8.6', 'jupyterlite-pyodide-kernel': '0.8.6', 'jupyter-server': None, 'jupyterlite-xeus': '5.1.0'}\n",
+  given="pakete = {'jupyterlite-core': '0.8.6', 'jupyterlite-pyodide-kernel': '0.8.6', 'jupyter-server': None}\n",
   body="""fehlt = 0
 for name in pakete:
     if pakete[name] is None:
@@ -523,6 +523,7 @@ Die Seite wird dadurch deutlich größer.
 expl('''#### Weitere Kernel
 
 Mit zusätzlichen Paketen lassen sich weitere Kernel in die Seite einbauen, zum Beispiel ein **SQL-Kernel** (`jupyterlite-xeus` mit `xeus-sqlite`). Der braucht beim Bauen zusätzlich `micromamba` und eine `environment.yml`.
+**Installiere `jupyterlite-xeus` nur, wenn du das wirklich brauchst:** Das Paket schaltet sich in **jeden** `jupyter lite build` ein und bricht ohne `environment.yml` mit der Meldung `Either prefix or environment_file must be set` ab. Eine reine Python-Seite braucht es nicht.
 Die Seite wird dadurch einige Megabyte größer. Für Einsteiger lohnt sich das erst, wenn die Python-Seite läuft.''', None)
 
 predict("""verfuegbar = {'numpy': '2.4.6', 'pandas': '3.0.2'}
@@ -864,6 +865,7 @@ expl('''#### Updates
 | Veröffentlichen schlägt fehl | *Settings → Pages → Source* muss **GitHub Actions** sein; `pages: write` und `id-token: write` müssen in `permissions` stehen |
 | Seite zeigt 404 | Adresse mit `/<repository>/` am Ende? Workflow schon durchgelaufen? |
 | Notebook öffnet, aber der Kernel startet nicht | Entwicklerwerkzeuge (F12 → Konsole): Ist `cdn.jsdelivr.net` im Schulnetz gesperrt? |
+| Build bricht ab mit `[jupyterlite-xeus] Either prefix or environment_file must be set` | `jupyterlite-xeus` ist installiert, aber es gibt keine `environment.yml`. Mit `pip uninstall jupyterlite-xeus` entfernen (reine Python-Seite) oder eine `environment.yml` anlegen |
 | Notebook fehlt in der Seite | Liegt es **direkt** in `content/`? Wurde es committet? |
 | Kernel startet, aber ein Paket fehlt | Gibt es das Paket für Pyodide? `%pip install` benötigt Internet |
 | Alte Fassung im Browser | Siehe oben: Browserdaten löschen oder privates Fenster |''', None)
